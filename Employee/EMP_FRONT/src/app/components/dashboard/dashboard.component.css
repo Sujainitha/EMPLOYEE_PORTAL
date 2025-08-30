@@ -1,0 +1,363 @@
+.dashboard {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  background-color: #ffffff; /* white background */
+  color: #000000; /* black text */
+}
+
+.dashboard-header {
+  margin-bottom: 24px;
+}
+
+.dashboard-header h1 {
+  font-size: 32px;
+  font-weight: 600;
+  color: #000000; /* black */
+  margin-bottom: 4px;
+}
+
+.date {
+  color: #444444; /* dark grey */
+  font-size: 16px;
+}
+
+.stats-grid {
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  cursor: pointer;
+  background-color: #f9f9f9; /* light grey tile background */
+  border: 2px solid maroon;
+  border-radius: 8px;
+  color: #000000; /* black */
+}
+
+.stat-icon {
+  font-size: 32px;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.employee-icon { background: linear-gradient(135deg, #d9d9d9, #bbb); }
+.project-icon { background: linear-gradient(135deg, #d9d9d9, #bbb); }
+.leave-icon { background: linear-gradient(135deg, #d9d9d9, #bbb); }
+.birthday-icon { background: linear-gradient(135deg, #d9d9d9, #bbb); }
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #000000; /* black */
+}
+
+.stat-label {
+  color: #333333; /* dark grey */
+  font-size: 14px;
+}
+
+.main-content {
+  margin-bottom: 32px;
+}
+
+.card {
+  padding: 24px;
+  background-color: #f9f9f9; /* light grey */
+  border: 2px solid maroon;
+  border-radius: 8px;
+  color: #000000; /* black */
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #800000;
+  padding-bottom: 12px;
+}
+
+.card-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.balance-item {
+  margin-bottom: 16px;
+}
+
+.balance-type {
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 4px;
+}
+
+.balance-value {
+  font-size: 14px;
+  color: #333333;
+  margin-bottom: 4px;
+}
+
+.balance-bar {
+  height: 6px;
+  background: #ddd;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.balance-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #800000, #a00000);
+  transition: width 0.3s ease;
+}
+
+.leave-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #800000;
+}
+
+.leave-item:last-child {
+  border-bottom: none;
+}
+
+.leave-type {
+  font-weight: 600;
+  color: #000000;
+}
+
+.leave-dates {
+  font-size: 14px;
+  color: #444444;
+}
+
+.quick-actions {
+  display: flex;
+  justify-content: space-between;
+  width: 80vw;
+  max-width: 80vw;
+  gap: 24px;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+.quick-action {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  border: 2px solid maroon;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #000000;
+  transition: all 0.2s ease;
+  background-color: #f9f9f9;
+}
+
+.quick-action:hover {
+  border-color: #800000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(128, 0, 0, 0.3);
+}
+
+.action-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: #000000;
+}
+
+.action-text {
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.announcement-item {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #800000;
+}
+
+.announcement-item:last-child {
+  border-bottom: none;
+}
+
+.announcement-date {
+  font-size: 12px;
+  color: #444444;
+  margin-bottom: 4px;
+}
+
+.announcement-title {
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 4px;
+}
+
+.announcement-excerpt {
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.4;
+}
+
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #800000;
+}
+
+.team-member:last-child {
+  border-bottom: none;
+}
+
+.member-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.member-info {
+  flex: 1;
+}
+
+.member-name {
+  font-weight: 600;
+  color: #000000;
+}
+
+.member-role {
+  font-size: 14px;
+  color: #444444;
+}
+
+.member-status {
+  font-size: 12px;
+}
+
+.member-status.online {
+  color: #4caf50;
+}
+
+.member-status.away {
+  color: #ff9800;
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 16px;
+  }
+  
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-placeholder {
+  padding: 20px;
+  background: #f9f9f9;
+  border: 2px solid maroon;
+  border-radius: 8px;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000000;
+}
+
+.attendance-stats, .performance-stats {
+  width: 100%;
+}
+
+.stat-item, .goal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 8px 0;
+}
+
+.stat-label, .goal-label {
+  font-weight: 500;
+  color: #333333;
+}
+
+.stat-value, .goal-value {
+  font-weight: 600;
+  color: #000000;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: #ddd;
+  border-radius: 4px;
+  margin: 0 12px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #800000, #a00000);
+  transition: width 0.3s ease;
+}
+
+.chart-placeholder p {
+  color: #333333;
+  text-align: center;
+}
+
+/* ========================= */
+/* LOGOUT BUTTON STYLING FIX */
+/* ========================= */
+
+/* Remove duplicate orange logout */
+button.logout-orange {
+  display: none !important;
+}
+
+/* New logout button */
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background-color: transparent;
+  border: 2px solid maroon;
+  border-radius: 6px;
+  color: maroon;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: maroon;
+  color: white;
+  box-shadow: 0 4px 8px rgba(128, 0, 0, 0.3);
+}
+
+.logout-btn i {
+  font-size: 16px;
+}

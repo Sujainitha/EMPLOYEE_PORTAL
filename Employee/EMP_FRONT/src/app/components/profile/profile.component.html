@@ -1,0 +1,67 @@
+<div class="profile-container" *ngIf="profile$ | async as profile; else loading">
+  <div class="profile-header">
+    <img src="https://thumbs.dreamstime.com/b/user-member-vector-icon-ui-user-interface-profile-face-avatar-app-circle-design-user-member-avatar-face-profile-vector-125994581.jpg" alt="Profile Icon" class="header-icon" />
+    <div class="header-text">
+      <h2>Employee Profile</h2>
+      <p class="employee-name">{{ profile.FirstName }} {{ profile.LastName }}</p>
+      <p class="employee-id">Employee ID: {{ profile.Pernr }}</p>
+      <span class="status-badge">
+        <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+        Active Employee
+      </span>
+    </div>
+  </div>
+
+  <div class="profile-tiles">
+    <div class="tile">
+      <h3>
+        <svg class="tile-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M4 21v-2a4 4 0 0 1 3-3.87" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        Personal Information
+      </h3>
+      <table>
+        <tr><th>First Name</th><td>{{ profile.FirstName }}</td></tr>
+        <tr><th>Last Name</th><td>{{ profile.LastName }}</td></tr>
+        <tr><th>Gender</th><td>{{ profile.Gender }}</td></tr>
+        <tr><th>City</th><td>{{ profile.City }}</td></tr>
+        <tr><th>Country</th><td>{{ profile.Country }}</td></tr>
+        <tr><th>Nationality</th><td>{{ profile.Nationality }}</td></tr>
+      </table>
+    </div>
+
+    <div class="tile">
+      <h3>
+        <svg class="tile-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        Job Information
+      </h3>
+      <table>
+        <tr><th>Cost Center</th><td>{{ profile.CostCenter }}</td></tr>
+        <tr><th>Job Position</th><td>{{ profile.JobPosition }}</td></tr>
+        <tr><th>Job</th><td>{{ profile.Job }}</td></tr>
+      </table>
+    </div>
+
+    <div class="tile">
+      <h3>
+        <svg class="tile-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M22 2L11 13" />
+          <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+        </svg>
+        Contact Information
+      </h3>
+      <p>No contact information available.</p>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p>Loading profile...</p>
+</ng-template>

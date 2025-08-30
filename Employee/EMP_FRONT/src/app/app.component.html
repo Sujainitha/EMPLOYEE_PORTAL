@@ -1,0 +1,5 @@
+<!-- Only show header if not on /login -->
+<ng-container *ngIf="!isLoginPage">
+  <!-- ...your header/navbar code here... -->
+</ng-container>
+<router-outlet></router-outlet>

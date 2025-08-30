@@ -1,0 +1,71 @@
+<div class="payslips-container" *ngIf="payslipData.length > 0; else noData">
+  <div class="header-row">
+    <h2 class="header-title">
+      <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" alt="Payslip Icon" class="header-icon" />
+      Payslip Management
+      <button class="action-button" title="Preview PDF" (click)="previewPdf()">
+        <img src="https://cdn-icons-png.flaticon.com/512/136/136524.png" alt="Preview PDF" />
+        Preview PDF
+      </button>
+      <button class="action-button" title="Download PDF" (click)="downloadPdf()">
+        <img src="https://cdn-icons-png.flaticon.com/512/136/136523.png" alt="Download PDF" />
+        Download PDF
+      </button>
+      <!-- NEW Send Email button -->
+      <button class="action-button" title="Send Email" (click)="openEmailPopup()">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email Icon" />
+        Send Email
+      </button>
+    </h2>
+  </div>
+
+  <div *ngFor="let payslip of payslipData" class="payslip-vertical-table">
+    <table>
+      <tbody>
+        <tr><th>🆔 ID</th><td>{{ payslip.EmpId }}</td></tr>
+        <tr><th>👤 Employee ID</th><td>{{ payslip.EmpId }}</td></tr>
+        <tr><th>🏢 Company Code</th><td>{{ payslip.CompanyCode }}</td></tr>
+        <tr><th>🏢 Cost Center</th><td>{{ payslip.CostCenter }}</td></tr>
+        <tr><th>💼 Job</th><td>{{ payslip.Job }}</td></tr>
+        <tr><th>👤 Name</th><td>{{ payslip.Name }}</td></tr>
+        <tr><th>⚧️ Gender</th><td>{{ payslip.Gender }}</td></tr>
+        <tr><th>🌍 Nationality</th><td>{{ payslip.Nationality }}</td></tr>
+        <tr><th>📊 Pay Scale Group</th><td>{{ payslip.PscaleGroup }}</td></tr>
+        <tr><th>📈 Pay Scale Level</th><td>{{ payslip.PscaleLevel }}</td></tr>
+        <tr><th>💰 Amount</th><td>{{ payslip.Amount }}</td></tr>
+        <tr><th>📋 Wage Type</th><td>{{ payslip.WageType }}</td></tr>
+        <tr><th>💱 Currency Key</th><td>{{ payslip.CurrencyKey }}</td></tr>
+        <tr><th>⏰ Working Hours</th><td>{{ payslip.WorkingHours }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Email Popup -->
+<div *ngIf="showEmailPopup" class="modal-overlay">
+  <div class="modal">
+    <h3>Send Payslip via Email</h3>
+
+    <label>To:</label>
+    <input type="email" [(ngModel)]="emailForm.to" placeholder="Enter recipient email" />
+
+    <label>CC:</label>
+    <input type="email" [(ngModel)]="emailForm.cc" placeholder="Enter CC email" />
+
+    <label>Subject:</label>
+    <input type="text" [(ngModel)]="emailForm.subject" placeholder="Enter subject" />
+
+    <!-- New Attachment field (read-only) -->
+    <label>Attachment:</label>
+    <input type="text" [(ngModel)]="emailForm.attachment" readonly />
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="closeEmailPopup()">Cancel</button>
+      <button class="btn-send" (click)="sendEmail()">Send</button>
+    </div>
+  </div>
+</div>
+
+<ng-template #noData>
+  <p>No payslip data available</p>
+</ng-template>
